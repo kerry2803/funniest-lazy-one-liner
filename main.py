@@ -25,3 +25,9 @@ if len(LINE) < 1 or len(LINE) > 200 or LINE.strip() == "":
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
     f.write(LINE)
+
+# Verify the write: the entry must be exactly LINE, byte for byte, so a
+# partial or mistyped write fails loudly instead of submitting a wrong entry.
+with open("/output/entry.txt", "r", encoding="utf-8", newline="") as f:
+    if f.read() != LINE:
+        raise SystemExit("entry.txt does not match LINE after write")
